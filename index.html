@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>داشبورد تست هیدرواستاتیک – WWT</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f5;--sf:#fff;--tx:#10303c;--mu:#5c7580;--ln:#d5e0e5;--wa:#1b86ab;--wd:#0e4c66;--ok:#1e9a6b;--pe:#d98a1c;--rd:#c9483b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b22;--sf:#12282f;--tx:#e3eef2;--mu:#8fa8b2;--ln:#24404a;--wa:#4bb6dc;--wd:#2f8fb3;--ok:#3fc592;--pe:#eba43c;--rd:#e8736a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1b22;--sf:#12282f;--tx:#e3eef2;--mu:#8fa8b2;--ln:#24404a;--wa:#4bb6dc;--wd:#2f8fb3;--ok:#3fc592;--pe:#eba43c;--rd:#e8736a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.7 Vazirmatn,Tahoma,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:26px;font-weight:800;margin:0;color:var(--wd)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{color:var(--wa)}}
+header p{margin:0;color:var(--mu);font-size:13px}
+.kpis{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px}
+.hero{display:flex;align-items:center;gap:16px;background:var(--wd);color:#fff;border-color:var(--wd)}
+.hero svg{flex:none}.hero b{font-size:34px;font-weight:800;display:block;line-height:1.2}
+.k b{font-size:26px;font-weight:800;display:block;line-height:1.3}.k span{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.row{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.bar{height:12px;background:var(--ln);border-radius:6px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.num{direction:ltr;text-align:left;color:var(--mu)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+input,select,button{font:inherit;font-size:14px;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+input{flex:1;min-width:160px}
+:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--ln)}
+th{cursor:pointer;color:var(--mu);font-weight:600;position:sticky;top:0;background:var(--sf)}
+td.l{direction:ltr;text-align:left}
+.tag{display:inline-block;padding:0 9px;border-radius:10px;font-size:12px;color:#fff}
+.t1{background:var(--ok)}.t2{background:var(--pe)}.t3{background:var(--rd)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline:2px;background:var(--ln)}.dot.on{background:var(--ok)}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+.ed input[type=text],.ed input[type=number],.ed input[type=date]{width:100%;min-width:84px;padding:3px 6px;border:1px solid transparent;border-radius:6px;background:transparent;direction:ltr;font-size:13px}
+.ed input[type=date]{min-width:130px}.ed input:hover{border-color:var(--ln)}.ed input:focus{background:var(--bg)}
+.ed input[type=checkbox]{width:17px;height:17px;accent-color:var(--ok)}.ed td{padding:3px 8px}
+.pri{background:var(--wd);color:#fff;border-color:var(--wd)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>داشبورد تست هیدرواستاتیک</h1><p>واحد WWT · ۵۷ تست‌پکیج · داده‌ی فرضی از فایل بارگذاری‌شده</p></div>
+<button id="th" aria-label="تغییر تم">تغییر تم</button>
+</header>
+<section class="kpis" id="kpis"></section>
+<section class="grid">
+<div class="card"><h2>پیشرفت مراحل (تعداد تست‌پکیج)</h2><div id="stages"></div></div>
+<div class="card"><h2>تست‌های انجام‌شده در هر ماه</h2><div id="tl"></div></div>
+<div class="card"><h2>وضعیت هیدروتست بر اساس سرویس (اینچ‌متر)</h2><div id="svc"></div><div class="lg"><span><i style="background:var(--ok)"></i>تست‌شده</span><span><i style="background:var(--pe)"></i>باقی‌مانده</span></div></div>
+<div class="card"><h2>فاز فعلی تست‌پکیج‌ها</h2><div id="ph"></div></div>
+</section>
+<h2 style="margin:20px 0 8px">جدول به‌روزرسانی پیشرفت بر اساس سرویس</h2>
+<div class="tw"><table><thead><tr><th>سرویس</th><th>تعداد پکیج</th><th>هیدروتست تأییدشده</th><th>فلاشینگ</th><th>باقی‌مانده</th><th>اینچ‌متر کل</th><th>پیشرفت</th><th>آخرین تاریخ تست</th></tr></thead><tbody id="ut"></tbody></table></div>
+<h2 style="margin:20px 0 8px">صحت‌سنجی داده‌ها</h2>
+<div class="card" id="vl"></div>
+<div class="tools">
+<input id="q" type="search" placeholder="جستجوی شماره تست‌پکیج…" aria-label="جستجو">
+<select id="fs" aria-label="فیلتر وضعیت"><option value="">همه‌ی وضعیت‌ها</option><option value="ok">تست تأییدشده</option><option value="dt">تاریخ دارد، تأیید نشده</option><option value="no">بدون تست</option></select>
+<select id="fl" aria-label="فیلتر محل"><option value="">AG و UG</option><option>AG</option><option>UG</option></select>
+<button id="add" class="pri">＋ افزودن ردیف</button><button id="csv">خروجی CSV</button><button id="rs">بازنشانی داده‌ها</button>
+</div>
+<div class="tw"><table class="ed"><thead><tr id="hd"></tr><tr id="stat"></tr></thead><tbody id="tb"></tbody></table></div>
+<div id="csvbox" style="margin-top:8px"></div>
+<p class="lg">روی هر سلول کلیک کنید و مقدار را عوض کنید. تغییرات در همین مرورگر ذخیره می‌شود و آمار و نمودارها خودکار به‌روز می‌شوند.</p>
+</main>
+<script>
+const K=["loc", "id", "mat", "area", "unit", "svc", "im", "status", "ph", "iso", "isoap", "dIso", "mep", "dMep", "qcp", "dQc", "test", "date", "fl", "dFl", "rein", "dRe", "fc", "dFc"];const R=[["AG","WWT-AR-001","CS","WWT","102","AR",330.0,"REIN","REINSTATEMENT",1,1,"2026-01-09",0,"2025-10-02",0,"2025-10-02",1,"2026-01-14",1,"2026-01-14",0,null,0,null],["AG","WWT-AR-002","CS","WWT","102","AR",702.0,"REIN","REINSTATEMENT",1,1,"2026-01-22",0,"2026-01-15",0,"2026-01-15",1,"2026-01-24",1,"2026-01-25",0,null,0,null],["AG","WWT-AR-003","CS","WWT","102","AR",649.6,"REIN","REINSTATEMENT",1,1,"2026-01-26",0,"2026-01-25",1,"2026-01-25",1,"2026-01-30",1,"2026-02-02",0,null,0,null],["AG","WWT-AR-004","CS","WWT","102","AR",14.5,"REIN","REINSTATEMENT",1,1,"2026-01-22",0,"2026-01-20",0,"2026-01-20",1,"2026-01-25",1,"2026-01-25",0,null,0,null],["AG","WWT-COC-001","CS","WWT","102","COC",33.0,"REIN","REINSTATEMENT",1,1,"2026-10-26",0,"2026-10-24",0,"2026-10-24",1,"2026-10-28",1,"2026-11-04",0,null,0,null],["AG","WWT-COC-002","CS","WWT","102","COC",27.3,"REIN","REINSTATEMENT",1,1,"2026-01-28",0,"2026-01-20",1,"2026-01-20",1,"2026-01-30",1,"2026-01-30",0,null,0,null],["AG","WWT-COC-003","CS","WWT","102","COC",107.0,"REIN","REINSTATEMENT",1,1,"2026-11-02",0,"2026-11-01",0,"2026-11-01",1,"2026-11-03",1,"2026-11-04",0,null,0,null],["AG","WWT-COC-004","CS","WWT","102","COC",13.2,"REIN","REINSTATEMENT",1,1,"2026-01-13",0,"2026-01-11",1,"2026-01-11",1,"2026-01-18",1,"2026-01-20",0,null,0,null],["AG","WWT-COC-005","CS","WWT","102","COC",19.2,"REIN","REINSTATEMENT",1,1,"2025-12-31",0,"2025-12-28",0,"2025-12-28",1,"2026-01-05",1,"2026-02-10",0,null,0,null],["AG","WWT-COC-006","CS","WWT","102","COC",19.2,"REIN","REINSTATEMENT",1,1,"2025-12-31",0,"2025-12-28",1,"2025-12-28",1,"2026-01-05",1,"2026-02-10",0,null,0,null],["AG","WWT-COC-009","CS","WWT","102","COC",21.9,"REIN","REINSTATEMENT",1,1,"2025-12-31",0,"2025-12-29",1,"2025-12-29",1,"2026-01-05",1,"2026-02-10",0,null,0,null],["AG","WWT-COC-010","CS","WWT","102","COC",21.6,"REIN","REINSTATEMENT",1,1,"2025-12-31",0,"2025-12-28",1,"2025-12-28",1,"2026-01-05",1,"2026-02-10",0,null,0,null],["AG","WWT-COC-013","CS","WWT","COM","COC",null,null,"EXCUTION",0,0,null,0,null,0,null,0,null,0,null,0,null,0,null],["AG","WWT-COC-016","CS","WWT","102","COC",71.2,"-","TEST",1,1,"2026-11-03",0,"2026-10-30",0,"2026-10-30",0,"2026-11-06",1,"2026-11-07",0,null,0,null],["AG","WWT-COC-017","CS","WWT","102","COC",10.3,"-","TEST",1,1,"2026-11-04",0,"2026-11-01",0,"2026-11-01",0,"2026-11-06",1,"2026-11-07",0,null,0,null],["AG","WWT-LS-001","CS","WWT","102","LS",2.2,"REIN","REINSTATEMENT",1,1,"2026-11-03",0,"2026-11-01",0,"2026-11-01",1,"2026-11-06",1,"2026-11-07",0,null,0,null],["AG","WWT-LS-002","CS","WWT","102","LS",2.3,"REIN","REINSTATEMENT",1,1,"2026-11-03",0,"2026-11-01",0,"2026-11-01",1,"2026-11-06",1,"2026-11-07",0,null,0,null],["AG","WWT-RW-001","CS","WWT","102","RW",311.5,"REIN","REINSTATEMENT",1,1,"2026-01-29",0,"2026-01-27",1,"2026-01-27",1,"2026-02-01",1,"2026-02-04",0,null,0,null],["AG","WWT-RW-002","CS","WWT","102","RW",32.8,"REIN","REINSTATEMENT",1,1,"2026-01-22",0,"2026-01-19",0,"2026-01-18",1,"2026-01-24",1,"2026-01-25",0,null,0,null],["AG","WWT-RW-003","CS","WWT","102","RW",45.8,"REIN","REINSTATEMENT",1,1,"2026-01-30",0,"2026-01-25",0,"2026-01-25",1,"2026-02-02",1,"2026-02-02",0,null,0,null],["AG","WWT-SL-001","CS","WWT","102","SL",245.0,null,"EXCUTION",0,0,null,0,"2026-11-02",0,"2026-11-02",0,null,0,null,0,null,0,null],["AG","WWT-SL-002","CS","WWT","102","SL",245.0,null,"EXCUTION",0,0,null,0,"2026-11-02",0,"2026-11-02",0,null,0,null,0,null,0,null],["AG","WWT-SL-003","CS","WWT","102","SL",22.8,"REIN","REINSTATEMENT",1,1,"2026-01-14",0,"2026-01-12",1,"2026-01-12",1,"2026-01-14",1,"2026-01-14",0,null,0,null],["AG","WWT-SL-004","CS","WWT","102","SL",22.8,"REIN","REINSTATEMENT",1,1,"2026-01-14",0,"2026-01-12",1,"2026-01-12",1,"2026-01-14",1,"2026-01-14",0,null,0,null],["AG","WWT-SL-005","CS","WWT","102","SL",167.0,"REIN","REINSTATEMENT",1,1,"2026-01-05",0,"2026-01-03",1,"2026-01-03",1,"2026-01-06",1,"2026-02-05",0,null,0,null],["AG","WWT-SL-006","CS","WWT","102","SL",6.0,"REIN","REINSTATEMENT",1,1,"2026-01-30",0,"2026-01-27",0,"2026-01-27",1,"2026-02-04",1,"2026-02-05",0,null,0,null],["AG","WWT-SL-007","CS","WWT","102","SL",6.0,"REIN","REINSTATEMENT",1,1,"2026-01-30",0,"2026-01-29",0,"2026-01-29",1,"2026-02-04",1,"2026-02-05",0,null,0,null],["AG","WWT-SL-008","CS","WWT","102","SL",23.2,"REIN","REINSTATEMENT",1,1,"2026-01-04",0,"2026-01-01",1,"2026-01-01",1,"2026-01-18",1,"2026-01-20",0,null,0,null],["AG","WWT-SL-009","CS","WWT","102","SL",8.8,"REIN","REINSTATEMENT",1,1,"2025-12-31",0,"2025-12-28",1,"2025-12-28",1,"2026-01-18",1,"2026-01-20",0,null,0,null],["AG","WWT-SL-010","CS","WWT","102","SL",12.6,"REIN","REINSTATEMENT",1,1,"2025-12-31",0,"2025-12-28",1,"2025-12-28",1,"2026-01-18",1,"2026-01-20",0,null,0,null],["AG","WWT-SO-001","CS","WWT","102","SO",16.7,"-","FLUSHING",1,1,"2026-01-21",0,"2026-01-20",0,"2026-01-20",1,"2026-02-02",0,null,0,null,0,null],["AG","WWT-SO-002","CS","WWT","102","SO",8.0,"REIN","REINSTATEMENT",1,1,"2026-01-21",0,"2026-01-20",0,"2026-01-20",1,"2026-01-22",1,"2026-01-22",0,null,0,null],["AG","WWT-SR-001","CS","WWT","102","SR",69.3,"-","TEST",1,1,"2026-10-26",0,"2026-10-24",1,"2026-10-24",0,null,0,null,0,null,0,null],["AG","WWT-SR-002","CS","WWT","102","SR",48.0,"-","TEST",1,1,"2026-10-27",0,"2026-10-25",0,"2026-10-25",0,null,0,null,0,null,0,null],["AG","WWT-SR-003","CS","WWT","102","SR",22.5,null,"TEST",1,1,"2026-11-05",0,"2026-11-01",0,"2026-11-01",1,"2026-11-06",1,"2026-11-07",0,null,0,null],["AG","WWT-SR-004","CS","WWT","102","SR",22.8,"-","TEST",1,1,"2026-11-05",0,"2026-11-01",0,"2026-11-01",1,"2026-11-06",1,"2026-11-07",0,null,0,null],["AG","WWT-SS-001","CS","WWT","102","SS",11.5,"REIN","REINSTATEMENT",1,1,"2026-01-14",0,"2026-01-13",1,"2026-01-13",1,"2026-01-18",1,"2026-01-22",0,null,0,null],["AG","WWT-SS-002","CS","WWT","102","SS",13.9,"REIN","REINSTATEMENT",1,1,"2026-01-13",0,"2026-01-12",1,"2026-01-12",1,"2026-01-18",1,"2026-01-22",0,null,0,null],["AG","WWT-SS-003","CS","WWT","102","SS",23.7,"REIN","REINSTATEMENT",1,1,"2025-12-31",0,"2025-12-27",1,"2025-12-27",1,"2026-01-18",1,"2026-01-20",0,null,0,null],["AG","WWT-SU-001","CS","WWT","102","SU",26.2,"REIN","REINSTATEMENT",1,1,"2026-10-25",0,"2026-02-18",0,"2026-02-18",1,"2026-10-27",1,"2026-11-04",0,null,0,null],["AG","WWT-SU-002","CS","WWT","102","SU",65.8,"-","FLUSHING",1,1,"2026-01-30",0,"2026-01-28",0,"2026-01-28",1,"2026-02-03",0,null,0,null,0,null],["AG","WWT-SU-003","CS","WWT","102","SU",17.0,"REIN","REINSTATEMENT",1,1,"2026-01-13",0,"2026-01-13",1,"2026-01-13",1,"2026-01-18",1,"2026-01-20",0,null,0,null],["AG","WWT-SU-004","CS","WWT","102","SU",8.0,"REIN","REINSTATEMENT",1,1,"2026-02-01",0,"2026-02-01",0,"2026-02-01",1,"2026-02-02",1,"2026-02-02",0,null,0,null],["AG","WWT-TS-001","CS","WWT","102","TS",19.0,"REIN","REINSTATEMENT",1,1,"2026-10-27",0,"2026-10-25",0,"2026-10-25",1,"2026-10-31",1,"2026-11-04",0,null,0,null],["AG","WWT-TS-002","CS","WWT","102","TS",19.0,"REIN","REINSTATEMENT",1,1,"2026-10-27",0,"2026-10-25",0,"2026-10-25",1,"2026-10-31",1,"2026-11-04",0,null,0,null],["AG","WWT-TS-003","CS","WWT","102","TS",4.8,"REIN","REINSTATEMENT",1,1,"2026-11-01",0,"2026-02-04",0,"2026-02-04",1,"2026-11-01",1,"2026-11-04",0,null,0,null],["AG","WWT-TW-002","CS","WWT","102","TW",30.3,"REIN","REINSTATEMENT",1,1,"2026-01-14",0,"2026-01-14",1,"2026-01-14",1,"2026-01-22",1,"2026-02-12",0,null,0,null],["AG","WWT-WS-001","CS","WWT","102","WS",68.5,"REIN","REINSTATEMENT",1,1,"2026-02-04",0,"2026-01-30",1,"2026-01-30",1,"2026-02-05",1,"2026-02-06",0,null,0,null],["UG","WWT-COC-007","PE","WWT","102","COC",73.6,"-","FLUSHING",1,0,"2025-12-31",0,"2025-12-28",0,"2025-12-28",1,"2026-01-05",0,null,0,null,0,null],["UG","WWT-COC-008","PE","WWT","102","COC",73.6,"-","FLUSHING",1,0,"2025-12-31",0,"2025-12-28",0,"2025-12-28",1,"2026-01-05",0,null,0,null,0,null],["UG","WWT-COC-011","PE","WWT","102","COC",54.0,null,"EXCUTION",0,0,null,0,null,0,null,0,null,0,null,0,null,0,null],["UG","WWT-COC-012","PE","WWT","COM","COC",3521.5,"REIN","REINSTATEMENT",1,1,"2026-07-05",0,"2026-07-03",0,"2026-07-03",1,"2026-07-20",0,null,0,null,0,null],["UG","WWT-PW-001","PE","WWT","102","PW",380.1,null,"EXCUTION",0,0,null,0,null,0,null,0,null,0,null,0,null,0,null],["UG","WWT-SS-004","PE","WWT","102","SS",54.3,null,"EXCUTION",0,0,null,0,null,0,null,0,null,0,null,0,null,0,null],["UG","WWT-SU-005","PE","WWT","102","SU",66.2,null,"EXCUTION",0,0,null,0,null,0,null,0,null,0,null,0,null,0,null],["UG","WWT-SW-001","PE","WWT","102","SW",261.4,null,"EXCUTION",0,0,null,0,null,0,null,0,null,0,null,0,null,0,null],["UG","WWT-TW-001","PE","WWT","102","TW",425.1,null,"EXCUTION",0,0,null,0,"2025-08-01",0,"2025-08-01",0,null,0,null,0,null,0,null]].map(a=>{const o={};K.forEach((k,i)=>o[k]=a[i]??(k==="im"?0:null));return o});
+const fa=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:0}),pc=(a,b)=>b?Math.round(a*100/b):0;
+const st=r=>r.test?'ok':r.date?'dt':'no';
+const PH={REINSTATEMENT:'بازگردانی',EXCUTION:'اجرا',TEST:'تست',FLUSHING:'فلاشینگ'};
+const R0=JSON.parse(JSON.stringify(R));try{const s=JSON.parse(localStorage.getItem('hydro_rows')||'null');if(Array.isArray(s)&&s.length)R.splice(0,R.length,...s)}catch(e){}
+function renderA(){const N=R.length,T=R.filter(r=>r.test).length,IM=R.reduce((a,r)=>a+r.im,0),IT=R.filter(r=>r.test).reduce((a,r)=>a+r.im,0);
+const p=pc(T,N),C=2*Math.PI*34;
+document.getElementById('kpis').innerHTML=`
+<div class="card hero"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 42 42)"/></svg><div><b>${fa(p)}٪</b>تست‌پکیج‌های تأییدشده‌ی هیدروتست</div></div>
+<div class="card k"><b>${fa(T)} از ${fa(N)}</b><span>تست‌پکیج تأییدشده</span></div>
+<div class="card k"><b>${fa(IT)}</b><span>اینچ‌متر تست‌شده از ${fa(IM)}</span></div>
+<div class="card k"><b style="color:var(--pe)">${fa(N-T)}</b><span>تست‌پکیج باقی‌مانده</span></div>`;
+const stg=[['جوشکاری (Isoweld)',R.filter(r=>r.iso).length],['هیدروتست',T],['فلاشینگ',R.filter(r=>r.fl).length],['بازگردانی',R.filter(r=>r.rein).length],['گواهی نهایی',R.filter(r=>r.fc).length]];
+document.getElementById('stages').innerHTML=stg.map(([n,v])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${pc(v,N)}%;background:var(--wa)"></i></div><span class="num">${v}/${N}</span></div>`).join('');
+const ph={};R.forEach(r=>ph[r.ph]=(ph[r.ph]||0)+1);
+document.getElementById('ph').innerHTML=Object.entries(ph).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${PH[k]||k}</span><div class="bar"><i style="width:${pc(v,N)}%;background:var(--wd)"></i></div><span class="num">${v}</span></div>`).join('');
+const sv={};R.forEach(r=>{const o=sv[r.svc]=sv[r.svc]||{a:0,b:0};r.test?o.a+=r.im:o.b+=r.im});
+const mx=Math.max(...Object.values(sv).map(o=>o.a+o.b));
+document.getElementById('svc').innerHTML=Object.entries(sv).sort((a,b)=>b[1].a+b[1].b-a[1].a-a[1].b).map(([k,o])=>`<div class="row"><span class="num" style="color:var(--tx)">${k}</span><div class="bar" style="width:${(o.a+o.b)/mx*100}%;min-width:4px"><i style="width:${pc(o.a,o.a+o.b)}%;background:var(--ok)"></i><i style="flex:1;background:var(--pe)"></i></div><span class="num">${fa(o.a+o.b)}</span></div>`).join('');
+const m={};R.filter(r=>r.test&&r.date).forEach(r=>{const k=r.date.slice(0,7);m[k]=(m[k]||0)+1});
+const ks=Object.keys(m).sort(),mm=Math.max(...Object.values(m)),W=Math.max(ks.length*52,300);
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+document.getElementById('tl').innerHTML=`<div style="overflow-x:auto"><svg viewBox="0 0 ${W} 170" width="100%" style="min-width:${W}px;direction:ltr" role="img" aria-label="نمودار ماهانه">${ks.map((k,i)=>{const h=m[k]/mm*110,x=i*52+10;return `<rect x="${x}" y="${130-h}" width="32" height="${h}" rx="3" fill="var(--wa)"/><text x="${x+16}" y="${124-h}" text-anchor="middle" font-size="12" fill="var(--tx)">${m[k]}</text><text x="${x+16}" y="150" text-anchor="middle" font-size="11" fill="var(--mu)">${MN[+k.slice(5)-1]} ${k.slice(2,4)}</text>`}).join('')}</svg></div>`;
+}
+const COLS=[['loc','LocationTP'],['id','TP NO'],['mat','Mat'],['area','area'],['unit','unit'],['svc','Service'],['im','InchMeter'],['status','Status'],['ph','Active'],['iso','Isoweld AC','b'],['isoap','Isoweld AP','b'],['dIso','Date Isoweld','d'],['mep','MePunch','b'],['dMep','Date MePunch','d'],['qcp','QCPunch','b'],['dQc','Date QCPunch','d'],['test','Test AC','b'],['date','Date Hydrotest','d'],['fl','Flushing AC','b'],['dFl','Date Flushing','d'],['rein','Reinstatement AC','b'],['dRe','Date Reinstatement','d'],['fc','Final Certificate','b'],['dFc','Final Certificate_Date','d']];
+let sk='id',sd=1,view=[];
+const save=()=>{try{localStorage.setItem('hydro_rows',JSON.stringify(R))}catch(e){}};
+const esc=s=>String(s??'').replace(/"/g,'&quot;'),tb=document.getElementById('tb');
+document.getElementById('hd').innerHTML=COLS.map(c=>`<th data-k="${c[0]}" style="direction:ltr;text-align:left">${c[1]}</th>`).join('')+'<th></th>';
+const sty='font-weight:800;background:var(--bg);color:var(--wd)';
+function stats(){document.getElementById('stat').innerHTML=`<td colspan="12" style="${sty}">آمار مراحل بعد از جوش (${fa(view.length)} تست‌پکیج)</td>`+COLS.slice(12).map(c=>{const n=view.filter(r=>r[c[0]]).length;return `<td class="l" style="${sty}">${n} / ${view.length}${c[2]=='b'?' ('+pc(n,view.length)+'%)':''}</td>`}).join('')+`<td style="${sty}"></td>`}
+function draw(){const q=document.getElementById('q').value.trim().toLowerCase(),fs=document.getElementById('fs').value,fl=document.getElementById('fl').value;
+view=R.filter(r=>(!q||String(r.id??'').toLowerCase().includes(q))&&(!fs||st(r)==fs)&&(!fl||r.loc==fl));
+view.sort((a,b)=>{const x=a[sk]??'',y=b[sk]??'';return (x>y?1:x<y?-1:0)*sd});
+tb.innerHTML=view.map(r=>{const i=R.indexOf(r);return `<tr>${COLS.map(c=>{const x=r[c[0]],a=`data-i="${i}" data-k="${c[0]}"`;return '<td>'+(c[2]=='b'?`<input type="checkbox" ${a} ${x?'checked':''}>`:c[2]=='d'?`<input type="date" ${a} value="${esc(x)}">`:`<input type="${c[0]=='im'?'number" step="any':'text'}" ${a} value="${esc(x)}">`)+'</td>'}).join('')}<td><button data-del="${i}">حذف</button></td></tr>`}).join('')||'<tr><td colspan="25">موردی پیدا نشد.</td></tr>';stats()}
+['q','fs','fl'].forEach(i=>document.getElementById(i).addEventListener('input',draw));
+document.getElementById('hd').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;sd=sk==k?-sd:1;sk=k;draw()});
+tb.addEventListener('change',e=>{const t=e.target,i=t.dataset.i;if(i==null)return;const k=t.dataset.k;R[i][k]=t.type=='checkbox'?+t.checked:k=='im'?(parseFloat(t.value)||0):(t.value.trim()||null);save();renderA();renderB();stats()});
+function arm(b,txt,fn){if(b.dataset.arm){b.dataset.arm='';fn()}else{const o=b.textContent;b.dataset.arm=1;b.textContent=txt;setTimeout(()=>{b.dataset.arm='';b.textContent=o},2500)}}
+tb.addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(b)arm(b,'مطمئنید؟',()=>{R.splice(+b.dataset.del,1);save();draw();all()})});
+document.getElementById('add').onclick=()=>{const o={};COLS.forEach(c=>o[c[0]]=c[2]=='b'?0:null);o.im=0;o.loc='AG';R.unshift(o);save();document.getElementById('q').value='';document.getElementById('fs').value='';document.getElementById('fl').value='';sk='id';sd=1;draw();all();const f=tb.querySelector('input[data-k="id"]');if(f){f.focus();f.scrollIntoView({block:'center'})}};
+document.getElementById('rs').onclick=e=>arm(e.target,'تأیید بازنشانی؟',()=>{R.splice(0,R.length,...JSON.parse(JSON.stringify(R0)));try{localStorage.removeItem('hydro_rows')}catch(x){}draw();all()});
+document.getElementById('csv').onclick=()=>{const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const t=COLS.map(c=>c[1]).join(',')+'\n'+R.map(r=>COLS.map(c=>q(c[2]=='b'?(r[c[0]]?'True':'False'):r[c[0]])).join(',')).join('\n');const bx=document.getElementById('csvbox');bx.innerHTML='<textarea readonly style="width:100%;height:140px;direction:ltr"></textarea><div class="lg">متن CSV آماده است؛ اگر خودکار کپی نشد، با Ctrl+A و Ctrl+C کپی کنید.</div>';const ta=bx.firstChild;ta.value=t;ta.select();try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}};
+document.getElementById('th').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+function renderB(){(function(){const g={};R.forEach(r=>{const o=g[r.svc]=g[r.svc]||{n:0,t:0,f:0,im:0,d:''};o.n++;o.im+=r.im;if(r.test){o.t++;if(r.date>o.d)o.d=r.date}if(r.fl)o.f++});
+const row=(k,o,b)=>{const pp=pc(o.t,o.n);return `<tr style="${b?'font-weight:800':''}"><td class="l">${k}</td><td>${fa(o.n)}</td><td>${fa(o.t)}</td><td>${fa(o.f)}</td><td style="color:${o.n-o.t?'var(--pe)':'var(--ok)'}">${fa(o.n-o.t)}</td><td>${fa(o.im)}</td><td><div class="bar" style="width:90px;display:inline-flex;vertical-align:middle"><i style="width:${pp}%;background:var(--ok)"></i></div> ${fa(pp)}٪</td><td class="l">${o.d||'—'}</td></tr>`};
+const tot={n:0,t:0,f:0,im:0,d:''};Object.values(g).forEach(o=>{for(const k of ['n','t','f','im'])tot[k]+=o[k];if(o.d>tot.d)tot.d=o.d});
+document.getElementById('ut').innerHTML=Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,o])=>row(k,o)).join('')+row('جمع کل',tot,1)})();
+(function(){const today=new Date().toISOString().slice(0,10),ds=R.filter(r=>r.date).map(r=>r.date).sort(),med=ds[ds.length>>1],dd=(a,b)=>Math.abs(new Date(a)-new Date(b))/864e5,cnt={};R.forEach(r=>cnt[r.id]=(cnt[r.id]||0)+1);
+const C=[['تأیید هیدروتست بدون تاریخ ثبت‌شده',3,r=>r.test&&!r.date],
+['تاریخ هیدروتست ثبت شده اما تأیید (Test AC) ندارد',2,r=>r.date&&!r.test],
+['تاریخ هیدروتست در آینده',3,r=>r.date>today],
+['تاریخ دورافتاده (بیش از ۶۰ روز فاصله از میانه)',2,r=>r.date&&dd(r.date,med)>60],
+['هیدروتست بدون تأیید جوشکاری (Isoweld)',3,r=>r.test&&!r.iso],
+['فلاشینگ بدون تأیید هیدروتست',3,r=>r.fl&&!r.test],
+['بازگردانی بدون فلاشینگ',3,r=>r.rein&&!r.fl],
+['گواهی نهایی بدون بازگردانی',3,r=>r.fc&&!r.rein],
+['اینچ‌متر صفر یا نامعتبر',2,r=>!(r.im>0)],
+['شماره تست‌پکیج تکراری',3,r=>cnt[r.id]>1]];
+const res=C.map(([t,s,f])=>({t,s,l:R.filter(f).map(r=>r.id)})),bad=res.filter(x=>x.l.length),ic=['✓','!','✕'],col=['var(--ok)','var(--pe)','var(--rd)'];
+document.getElementById('vl').innerHTML=`<div style="margin-bottom:8px;font-weight:600">${fa(res.length-bad.length)} از ${fa(res.length)} بررسی بدون مشکل — ${bad.length?fa(bad.length)+' مورد نیازمند بازبینی':'همه موارد سالم'}</div>`+res.map(x=>{const k=x.l.length?(x.s==3?2:1):0;const b=`<span class="tag" style="background:${col[k]};width:20px;text-align:center;padding:0;margin-inline-end:8px">${ic[k]}</span>${x.t} <span class="num" style="display:inline">(${fa(x.l.length)})</span>`;return x.l.length?`<details style="padding:5px 0;border-top:1px solid var(--ln)"><summary style="cursor:pointer">${b}</summary><div class="num" style="padding:6px 28px;white-space:normal">${x.l.join(' · ')}</div></details>`:`<div style="padding:5px 0;border-top:1px solid var(--ln)">${b}</div>`}).join('')})();
+}
+function all(){renderA();renderB();stats()}
+draw();all();
+</script>
+</body>
+</html>
